@@ -325,36 +325,11 @@ jobs:
           ref: ${{ needs.version.outputs.tag }}
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '24'
-          package-manager-cache: false
-
       - name: Generate release notes
         timeout-minutes: 4
-        env:
-          GIT_CLIFF_VERSION: 2.14.2
         run: |
           set -euo pipefail
-          # Remove this SHA-1 copy once git-cliff supports SHA-256 repositories:
-          # https://github.com/orhun/git-cliff/issues/1025
-          notes_repo="$(mktemp -d "${RUNNER_TEMP}/release-notes-git.XXXXXX")"
-          trap 'rm -rf -- "$notes_repo"' EXIT
-          git init --bare --initial-branch=release-notes --object-format=sha1 --template= "$notes_repo"
-          # Signatures are stripped only in the temporary copy because its hashes change.
-          git fast-export --signed-tags=strip --signed-commits=strip --use-done-feature --all |
-            git -C "$notes_repo" fast-import --quiet
-          git -C "$notes_repo" update-ref refs/heads/release-notes "${TAG}^{commit}"
-
-          tag_pattern="${TAG//./\\.}"
-          range=(--latest)
-          if [[ -n "$PREVIOUS_TAG" ]]; then
-            tag_pattern="${tag_pattern}|${PREVIOUS_TAG//./\\.}"
-            range=("${PREVIOUS_TAG}..${TAG}")
-          fi
-          npx --yes "git-cliff@${GIT_CLIFF_VERSION}" --repository "$notes_repo" --config .github/cliff.toml \
-            --tag-pattern "^(${tag_pattern})\$" --include-path "${PACKAGE_PATH}/**" \
-            "${range[@]}" --tag "$TAG" --strip all --output "${RUNNER_TEMP}/RELEASE_NOTES.md"
+          scripts/release-notes.sh "$TAG" "$PREVIOUS_TAG" "$PACKAGE_PATH" "${RUNNER_TEMP}/RELEASE_NOTES.md"
           cat "${RUNNER_TEMP}/RELEASE_NOTES.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create GitHub release
