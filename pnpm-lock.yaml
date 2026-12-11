@@ -620,7 +620,7 @@ importers:
         version: 0.199.40(eb94b8d92752d6a7564f06b0a88c57cd)
       '@platform-mesh/portal-ui-lib':
         specifier: workspace:*
-        version: link:../../../libs/portal-ui-lib/dist
+        version: file:libs/portal-ui-lib/dist(@luigi-project/core@2.33.0)(@openmfp/ngx@2.3.4(5ec33060a616f5eb4db238ebb726a249))(@openmfp/portal-ui-lib@0.199.40(eb94b8d92752d6a7564f06b0a88c57cd))
       '@xterm/addon-fit':
         specifier: ^0.11.0
         version: 0.11.0
@@ -639,6 +639,9 @@ importers:
       tslib:
         specifier: 2.9.1
         version: 2.9.1
+    dependenciesMeta:
+      '@platform-mesh/portal-ui-lib':
+        injected: true
     devDependencies:
       '@angular/build':
         specifier: 22.2.7
@@ -4043,6 +4046,13 @@ packages:
       express: ^5.2.1
       graphql-request: ^7.4.0
       rxjs: ^7.8.2
+
+  '@platform-mesh/portal-ui-lib@file:libs/portal-ui-lib/dist':
+    resolution: {directory: libs/portal-ui-lib/dist, type: directory}
+    peerDependencies:
+      '@luigi-project/core': ^2.33.0
+      '@openmfp/ngx': ^2.4.0
+      '@openmfp/portal-ui-lib': ^0.199.40
 
   '@playwright/test@1.65.1':
     resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
@@ -12812,6 +12822,14 @@ snapshots:
       rxjs: 7.8.2
     transitivePeerDependencies:
       - supports-color
+
+  '@platform-mesh/portal-ui-lib@file:libs/portal-ui-lib/dist(@luigi-project/core@2.33.0)(@openmfp/ngx@2.3.4(5ec33060a616f5eb4db238ebb726a249))(@openmfp/portal-ui-lib@0.199.40(eb94b8d92752d6a7564f06b0a88c57cd))':
+    dependencies:
+      '@luigi-project/core': 2.33.0
+      '@openmfp/ngx': 2.3.4(5ec33060a616f5eb4db238ebb726a249)
+      '@openmfp/portal-ui-lib': 0.199.40(eb94b8d92752d6a7564f06b0a88c57cd)
+      jsonpath-plus: 11.3.0
+      tslib: 2.9.1
 
   '@playwright/test@1.65.1':
     dependencies:

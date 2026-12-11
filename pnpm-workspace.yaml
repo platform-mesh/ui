@@ -4,6 +4,7 @@ packages:
   - apps/portal/*
 syncInjectedDepsAfterScripts:
   - build
+  - build:dev
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false

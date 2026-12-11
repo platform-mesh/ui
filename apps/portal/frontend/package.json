@@ -49,5 +49,10 @@
     "jsdom": "31.0.1",
     "nodemon": "3.1.14",
     "rimraf": "6.1.4"
+  },
+  "dependenciesMeta": {
+    "@platform-mesh/portal-ui-lib": {
+      "injected": true
+    }
   }
 }

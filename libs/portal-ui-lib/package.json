@@ -88,5 +88,10 @@
     "rxjs": "7.8.2",
     "storybook": "10.6.7",
     "vitest-mock-extended": "6.0.1"
+  },
+  "peerDependencies": {
+    "@luigi-project/core": "^2.33.0",
+    "@openmfp/ngx": "^2.4.0",
+    "@openmfp/portal-ui-lib": "^0.199.40"
   }
 }
