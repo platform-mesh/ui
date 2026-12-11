@@ -253,7 +253,7 @@ jobs:
   sbom:
     name: Generate SBOM
     needs: [version, image]
-    uses: platform-mesh/.github/.github/workflows/job-sbom.yml@6a2b0d2b5b7e9812cf0acc275a4307e477afe9c4 # zizmor: ignore[stale-action-refs]
+    uses: platform-mesh/.github/.github/workflows/job-sbom.yml@a50a5f468f6977f133c0a26823c886d03cacad2f # zizmor: ignore[stale-action-refs]
     permissions:
       contents: read # Needed to read repository contents
       packages: read # Needed to pull the image to generate the SBOM
@@ -270,7 +270,7 @@ jobs:
       packages: write # Needed to push the OCM component to GHCR
       id-token: write # Needed for keyless OCM component signing
     steps:
-      - uses: platform-mesh/.github/.github/actions/image-ocm@6a2b0d2b5b7e9812cf0acc275a4307e477afe9c4 # zizmor: ignore[stale-action-refs]
+      - uses: platform-mesh/.github/.github/actions/image-ocm@a50a5f468f6977f133c0a26823c886d03cacad2f # zizmor: ignore[stale-action-refs]
         with:
           imageReference: ${{ needs.version.outputs.image }}:${{ needs.version.outputs.imageTag }}
           appVersion: ${{ needs.version.outputs.imageTag }}
@@ -282,7 +282,7 @@ jobs:
   scan-sbom:
     name: Scan SBOM
     needs: [version, image-ocm]
-    uses: platform-mesh/.github/.github/workflows/job-trivy-sbom.yml@6a2b0d2b5b7e9812cf0acc275a4307e477afe9c4 # zizmor: ignore[stale-action-refs]
+    uses: platform-mesh/.github/.github/workflows/job-trivy-sbom.yml@a50a5f468f6977f133c0a26823c886d03cacad2f # zizmor: ignore[stale-action-refs]
     permissions:
       contents: read # Needed to read repository contents
       packages: read # Needed to pull the image referenced by the SBOM
@@ -295,7 +295,7 @@ jobs:
     name: Pin the image in the Platform Mesh chart
     needs: [version, image-ocm]
     if: needs.version.outputs.latest == 'true'
-    uses: platform-mesh/.github/.github/workflows/job-chart-version-update.yml@6a2b0d2b5b7e9812cf0acc275a4307e477afe9c4 # zizmor: ignore[stale-action-refs]
+    uses: platform-mesh/.github/.github/workflows/job-chart-version-update.yml@a50a5f468f6977f133c0a26823c886d03cacad2f # zizmor: ignore[stale-action-refs]
     secrets: inherit # zizmor: ignore[secrets-inherit]
     with:
       chart: ${{ needs.version.outputs.package }}
