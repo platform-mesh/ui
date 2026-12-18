@@ -32,7 +32,7 @@
     "@luigi-project/client": "2.33.0",
     "@luigi-project/core": "2.33.0",
     "@luigi-project/plugin-auth-oauth2": "2.33.0",
-    "@openmfp/ngx": "^2.3.4",
+    "@openmfp/ngx": "^2.4.0",
     "@openmfp/portal-ui-lib": "0.199.40",
     "@platform-mesh/portal-ui-lib": "workspace:*",
     "@xterm/addon-fit": "^0.11.0",
@@ -52,5 +52,10 @@
     "jsdom": "31.0.1",
     "nodemon": "3.1.14",
     "rimraf": "6.1.4"
+  },
+  "dependenciesMeta": {
+    "@platform-mesh/portal-ui-lib": {
+      "injected": true
+    }
   }
 }

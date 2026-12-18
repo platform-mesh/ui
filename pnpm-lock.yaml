@@ -785,14 +785,14 @@ importers:
         specifier: 2.33.0
         version: 2.33.0
       '@openmfp/ngx':
-        specifier: ^2.3.4
-        version: 2.3.4(5ec33060a616f5eb4db238ebb726a249)
+        specifier: ^2.4.0
+        version: 2.4.0(f960949982fd490ecc0427e4ce82d992)
       '@openmfp/portal-ui-lib':
         specifier: 0.199.40
         version: 0.199.40(714f70353607b0564a0ef1ca4c78f1ce)
       '@platform-mesh/portal-ui-lib':
         specifier: workspace:*
-        version: link:../../../libs/portal-ui-lib/dist
+        version: file:libs/portal-ui-lib/dist(@luigi-project/core@2.33.0)(@openmfp/ngx@2.4.0(f960949982fd490ecc0427e4ce82d992))(@openmfp/portal-ui-lib@0.199.40(5a71b0a1876ba6a13e37c5529e30c828))
       '@xterm/addon-fit':
         specifier: ^0.11.0
         version: 0.11.0
@@ -817,6 +817,9 @@ importers:
       tslib:
         specifier: 2.9.1
         version: 2.9.1
+    dependenciesMeta:
+      '@platform-mesh/portal-ui-lib':
+        injected: true
     devDependencies:
       '@angular/build':
         specifier: 22.2.7
@@ -3540,22 +3543,6 @@ packages:
       eslint-plugin-jest: ^29.1.0
       typescript-eslint: ^8.24.0
 
-  '@openmfp/ngx@2.3.4':
-    resolution: {integrity: sha512-8Mev7z9/ltLizdPRMWsceqTe8CseVO8RiFBq+3S50VUWEchB+qNY02EeVLzodyRYL17DnKyFSJCiLmZtHFRbkQ==}
-    peerDependencies:
-      '@angular/animations': ^21.2.1 || ^22.0.0
-      '@angular/common': ^21.2.1 || ^22.0.0
-      '@angular/compiler': ^21.2.1 || ^22.0.0
-      '@angular/core': ^21.2.1 || ^22.0.0
-      '@angular/elements': ^21.2.1 || ^22.0.0
-      '@angular/forms': ^21.2.1 || ^22.0.0
-      '@angular/platform-browser': ^21.2.1 || ^22.0.0
-      '@fundamental-ngx/ui5-webcomponents': ^0.59.1 || ^0.64.0 || ^0.66.0
-      '@fundamental-ngx/ui5-webcomponents-fiori': ^0.59.1 || ^0.64.0 || ^0.66.0
-      '@ui5/webcomponents-fiori': ^2.19.0
-      jsonpath-plus: ^10.4.0 || ^11.0.0
-      rxjs: ^7.8.2
-
   '@openmfp/ngx@2.4.0':
     resolution: {integrity: sha512-l1iHqc2hGNt9hQYSvkfVtsaQVbdxaie0LIQF6RrOcPB7XpHw+XnioCJ5zGFg/iCfSQ0lIgJvM+HmlG8ErKA83A==}
     peerDependencies:
@@ -4383,6 +4370,13 @@ packages:
       express: ^5.2.1
       graphql-request: ^7.4.0
       rxjs: ^7.8.2
+
+  '@platform-mesh/portal-ui-lib@file:libs/portal-ui-lib/dist':
+    resolution: {directory: libs/portal-ui-lib/dist, type: directory}
+    peerDependencies:
+      '@luigi-project/core': ^2.33.0
+      '@openmfp/ngx': ^2.4.0
+      '@openmfp/portal-ui-lib': ^0.199.40
 
   '@playwright/test@1.65.1':
     resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
@@ -12940,23 +12934,6 @@ snapshots:
       eslint-plugin-jest: 29.17.2(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       typescript-eslint: 8.74.0(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
 
-  '@openmfp/ngx@2.3.4(5ec33060a616f5eb4db238ebb726a249)':
-    dependencies:
-      '@angular/animations': 22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))
-      '@angular/common': 22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/compiler': 22.2.6
-      '@angular/core': 22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)
-      '@angular/elements': 22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/forms': 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@angular/platform-browser@22.2.6(@angular/animations@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)))(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@angular/platform-browser': 22.2.6(@angular/animations@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)))(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))
-      '@fundamental-ngx/ui5-webcomponents': 0.66.0(8532514b7c6f14f4a30f7871e779c0e7)
-      '@fundamental-ngx/ui5-webcomponents-fiori': 0.66.0(ebb04ed2b1a1073d29f14957572c1af2)
-      '@ui5/webcomponents-fiori': 2.29.0(react@19.3.1)
-      gridstack: 14.1.1
-      jsonpath-plus: 11.3.0
-      rxjs: 7.8.2
-      tslib: 2.9.1
-
   '@openmfp/ngx@2.4.0(f960949982fd490ecc0427e4ce82d992)':
     dependencies:
       '@angular/animations': 22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))
@@ -13539,6 +13516,14 @@ snapshots:
       rxjs: 7.8.2
     transitivePeerDependencies:
       - supports-color
+
+  '@platform-mesh/portal-ui-lib@file:libs/portal-ui-lib/dist(@luigi-project/core@2.33.0)(@openmfp/ngx@2.4.0(f960949982fd490ecc0427e4ce82d992))(@openmfp/portal-ui-lib@0.199.40(5a71b0a1876ba6a13e37c5529e30c828))':
+    dependencies:
+      '@luigi-project/core': 2.33.0
+      '@openmfp/ngx': 2.4.0(f960949982fd490ecc0427e4ce82d992)
+      '@openmfp/portal-ui-lib': 0.199.40(5a71b0a1876ba6a13e37c5529e30c828)
+      jsonpath-plus: 11.3.0
+      tslib: 2.9.1
 
   '@playwright/test@1.65.1':
     dependencies:

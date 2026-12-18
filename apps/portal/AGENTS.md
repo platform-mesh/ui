@@ -5,7 +5,7 @@ This folder holds the **Platform Mesh Portal** — a full-stack application cons
 - **`frontend/`** — `@platform-mesh/portal-frontend`, Angular shell application (served at port 4300 in dev)
 - **`backend/`** — `@platform-mesh/portal-backend`, NestJS server, serves REST APIs and static frontend dist
 
-Both are packages of the pnpm workspace. The frontend uses `@platform-mesh/portal-ui-lib` from `libs/portal-ui-lib` and the backend `@platform-mesh/portal-server-lib` from `libs/portal-server-lib`. The backend gets the server library as an injected dependency (`dependenciesMeta` in `backend/package.json`), so that both resolve the same NestJS and `@openmfp/portal-server-lib` instances; pnpm refreshes the injected copy after the library's `build` script.
+Both are packages of the pnpm workspace. The frontend uses `@platform-mesh/portal-ui-lib` from `libs/portal-ui-lib` and the backend `@platform-mesh/portal-server-lib` from `libs/portal-server-lib`. The backend gets the server library and the frontend the UI library as an injected dependency (`dependenciesMeta` in `backend/package.json` and `frontend/package.json`), so that the app and the library resolve the same NestJS and `@openmfp/portal-server-lib`, or `@openmfp/portal-ui-lib`, instances: two copies of `@openmfp/portal-ui-lib` give two `AuthService` instances, and requests of the second go out without the token. pnpm refreshes an injected copy after the library's `build` and `build:dev` scripts (`syncInjectedDepsAfterScripts` in `pnpm-workspace.yaml`), so the watch mode of `libs/portal-ui-lib` reaches the frontend too.
 
 ## Build Commands
 
