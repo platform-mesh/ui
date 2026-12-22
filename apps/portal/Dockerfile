@@ -1,4 +1,4 @@
-FROM node:26.12.0@sha256:45a2bf9d9300e9cf47ecb375e38447c140c45ef5fbae869c430475b05b98d86e AS build
+FROM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
 
 WORKDIR /workspace
 
@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm --filter "{./apps/portal/*}..." run build
 RUN pnpm --filter @platform-mesh/portal-backend deploy --prod /app/backend
 
-FROM node:26.12.1-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 
 ENV USER_UID=1001
 ENV GROUP_UID=1001
