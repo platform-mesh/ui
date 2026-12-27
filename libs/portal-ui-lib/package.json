@@ -60,7 +60,7 @@
     "@fundamental-ngx/ui5-webcomponents-fiori": "0.66.0",
     "@luigi-project/client": "2.33.0",
     "@luigi-project/core": "2.33.0",
-    "@openmfp/ngx": "2.4.0",
+    "@openmfp/ngx": "2.4.1",
     "@openmfp/portal-ui-lib": "0.199.40",
     "@playwright/test": "1.65.1",
     "@storybook/angular": "10.6.7",

@@ -16,8 +16,8 @@
   "prettier": "@openmfp/config-prettier",
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@openmfp/config-prettier": "0.9.5",
-    "@openmfp/eslint-config-typescript": "0.7.17",
+    "@openmfp/config-prettier": "0.9.7",
+    "@openmfp/eslint-config-typescript": "0.7.19",
     "@trivago/prettier-plugin-sort-imports": "6.0.3",
     "angular-eslint": "22.8.0",
     "eslint": "10.15.0",
