@@ -32,7 +32,7 @@
     "@fundamental-ngx/datetime-adapter": "0.66.1",
     "@fundamental-ngx/i18n": "0.66.1",
     "@fundamental-ngx/platform": "0.66.1",
-    "@fundamental-styles/common-css": "0.42.0",
+    "@fundamental-styles/common-css": "0.42.3",
     "@luigi-project/client": "^2.25.1",
     "@luigi-project/client-support-angular": "22.1.0",
     "@ngrx/effects": "^22.0.1",
@@ -45,8 +45,8 @@
     "fundamental-styles": "0.42.0",
     "gql-query-builder": "^4.0.0",
     "graphql": "17.1.0",
-    "graphql-sse": "2.6.3",
-    "monaco-editor": "^0.57.0",
+    "graphql-sse": "2.6.4",
+    "monaco-editor": "^0.58.0",
     "rxjs": "7.8.2",
     "tslib": "2.9.1",
     "yaml": "^2.7.0"
@@ -55,9 +55,9 @@
     "@angular/build": "22.2.7",
     "@angular/cli": "22.2.7",
     "@angular/compiler-cli": "22.2.6",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.5",
     "@vitest/coverage-v8": "5.1.2",
-    "jsdom": "31.0.1",
-    "playwright": "1.65.1"
+    "jsdom": "31.3.0",
+    "playwright": "1.66.1"
   }
 }
