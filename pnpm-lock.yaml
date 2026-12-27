@@ -290,7 +290,7 @@ importers:
         version: 2.33.0
       '@luigi-project/client-support-angular':
         specifier: 22.1.0
-        version: 22.1.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@luigi-project/client@2.33.0)(@luigi-project/testing-utilities@2.29.0)
+        version: 22.1.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@luigi-project/client@2.33.0)(@luigi-project/testing-utilities@2.33.0)
       '@ngrx/effects':
         specifier: ^22.0.1
         version: 22.0.1(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@ngrx/store@22.0.1(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(rxjs@7.8.2)
@@ -405,7 +405,7 @@ importers:
         version: 2.33.0
       '@luigi-project/client-support-angular':
         specifier: 22.1.0
-        version: 22.1.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@luigi-project/client@2.33.0)(@luigi-project/testing-utilities@2.29.0)
+        version: 22.1.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@luigi-project/client@2.33.0)(@luigi-project/testing-utilities@2.33.0)
       '@sentry/angular':
         specifier: 11.12.0
         version: 11.12.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@angular/router@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@angular/platform-browser@22.2.6(@angular/animations@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)))(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)))(rxjs@7.8.2))(rxjs@7.8.2)
@@ -462,8 +462,8 @@ importers:
         specifier: 22.2.6
         version: 22.2.6(@angular/compiler@22.2.6)(typescript@6.0.3)
       '@luigi-project/testing-utilities':
-        specifier: 2.29.0
-        version: 2.29.0
+        specifier: 2.33.0
+        version: 2.33.0
       '@types/node':
         specifier: 24.19.2
         version: 24.19.2
@@ -3110,10 +3110,6 @@ packages:
 
   '@luigi-project/plugin-auth-oauth2@2.33.0':
     resolution: {integrity: sha512-rZPbqbOiP6m4sGZIW3ENXoj1yxJk5VUnrsxpxnl2I32zZXBtxHtxZXVxs1LXzddqyHCrHmOreQvNuGaJTLGezw==}
-
-  '@luigi-project/testing-utilities@2.29.0':
-    resolution: {integrity: sha512-XYECLG6s/BduA7JkYiNxjjlfcjlL91WijF+HV1//7XBOiWh5dGaCui5ojsQV280vTyKnLL+bW57Jr0/wDLXTAw==}
-    engines: {node: '>=20.19.0'}
 
   '@luigi-project/testing-utilities@2.33.0':
     resolution: {integrity: sha512-y7ZSP5iuzwLXMlc+FK5/4M4i5rZyIDOhT8Do4yjJluDU8rHTdAWKtLebf+/uEoHtwki1uG3F1DMWhRH9GviJWg==}
@@ -12478,14 +12474,6 @@ snapshots:
   '@lmdb/lmdb-win32-x64@3.5.9':
     optional: true
 
-  '@luigi-project/client-support-angular@22.1.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@luigi-project/client@2.33.0)(@luigi-project/testing-utilities@2.29.0)':
-    dependencies:
-      '@angular/common': 22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)
-      '@luigi-project/client': 2.33.0
-      '@luigi-project/testing-utilities': 2.29.0
-      tslib: 2.9.1
-
   '@luigi-project/client-support-angular@22.1.0(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(@luigi-project/client@2.33.0)(@luigi-project/testing-utilities@2.33.0)':
     dependencies:
       '@angular/common': 22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -12501,8 +12489,6 @@ snapshots:
   '@luigi-project/core@2.33.0': {}
 
   '@luigi-project/plugin-auth-oauth2@2.33.0': {}
-
-  '@luigi-project/testing-utilities@2.29.0': {}
 
   '@luigi-project/testing-utilities@2.33.0': {}
 
