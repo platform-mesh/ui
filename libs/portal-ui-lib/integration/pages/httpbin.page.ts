@@ -26,6 +26,8 @@ export class HttpBinPage {
     HttpBinPage.status,
   ];
 
+  readonly dataFetchListCard: Locator;
+  readonly dataFetchTableCard: Locator;
   readonly errorState: Locator;
   readonly namespaceSelect: Locator;
   readonly namespaceRefreshButton: Locator;
@@ -33,6 +35,8 @@ export class HttpBinPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.dataFetchListCard = page.locator('mfp-data-fetch-list-card');
+    this.dataFetchTableCard = page.locator('mfp-data-fetch-table-card');
     this.errorState = page.getByTestId('generic-detail-view-error-state');
     this.namespaceSelect = page.getByTestId(
       'generic-detail-view-namespace-select',
@@ -60,6 +64,18 @@ export class HttpBinPage {
     return this.page.getByTestId(
       `generic-detail-view-namespace-option-${namespace}`,
     );
+  }
+
+  dataFetchListItem(text: string): Locator {
+    return this.dataFetchListCard
+      .getByRole('listitem')
+      .filter({ has: this.page.getByText(text, { exact: true }) });
+  }
+
+  dataFetchTableRow(text: string): Locator {
+    return this.dataFetchTableCard
+      .getByRole('row')
+      .filter({ has: this.page.getByText(text, { exact: true }) });
   }
 
   field(property: string): Locator {

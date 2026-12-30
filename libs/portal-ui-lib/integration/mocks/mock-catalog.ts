@@ -18,6 +18,12 @@ export const restMocks = {
     'rest/config.account-entity-with-dashboard-and-httpbins-readonly-namespace.json',
   accountEntityConfigWithDashboardAndSearch:
     'rest/config.account-entity-with-dashboard-and-search.json',
+  accountEntityConfigWithHttpBinDataFetchCards:
+    'rest/config.account-entity-with-dashboard-and-httpbins-with-data-fetch-cards.json',
+} as const;
+
+export const cardDataMocks = {
+  httpBinEndpoints: 'card-data/httpbin-endpoints.json',
 } as const;
 
 export const searchMocks = {

@@ -58,6 +58,7 @@ integration/
 │   ├── rest/                     # /rest/envconfig, /rest/config, /rest/config/<entity>, rest/errors/ for error responses
 │   ├── search/                   # OpenSearch API responses, search/errors/ for error responses
 │   ├── gateway/                  # GraphQL gateway responses, gateway/errors/ for error responses
+│   ├── card-data/                # responses of configured data-fetch cards, served from /card-data/<name>
 │   └── gateway-failures.ts       # every gateway failure with the error code it must show, used in loops by the specs
 ├── backend/                      # Playwright routing that plays the backend
 │   ├── gateway-request.ts        # identifies the GraphQL operation and account of a request
@@ -127,6 +128,7 @@ Every mock file is one complete HTTP response:
 - `search/*` follows the contract of `OpenSearchService` and `.storybook/stories/showcase-presets.ts`, because the search API is not part of these repositories. The error bodies contain what `SearchListDynamicPage` reads (`status`, `title`, `detail`). `search/resources.json` is the default response for `GET /api/search/resources` — the index of fields for each resource type; `SearchListDynamicPage` calls this endpoint before every search to build the `fields` query parameter (the columns' properties indexed for the resource; omitted when the lookup fails or returns no matches). `respondToSearchResources(mockFile)` overrides the default for a test.
 - Httpbin list/detail nodes grant `clientPermissions.urlParameters.namespace: { read: true, write: true }`; the read-only fixture sets `write: false` to verify Luigi rejects the MFE write.
 - `rest/config.account-entity-with-dashboard-and-search.json` adds SearchList. The node-parameter tests use `respondToSearch` to serve `search/httpbins.twelve-search-results.json` from `/api/search` with `q`, `filter.<field>`, `page`, `limit`, `fields`, `sort`, and `ascending`; requests are recorded as `searchResources`. `fields` lists the columns' properties that are indexed for the resource (intersection of the candidates from `fields[]` with the index response). The node has `showSortSettings: true` with `metadata.name` and `metadata.namespace` both `sortable: true`. The portal backend mock records `fields`, `sort`, and `ascending` on every search request; for `httpBinsWithTwelveSearchResults` it sorts the 12 results using `localeCompare` on the flat merged field value and pages the result set.
+- `rest/config.account-entity-with-dashboard-and-httpbins-with-data-fetch-cards.json` is `rest/config.account-entity-with-dashboard-and-httpbins.json` plus `ui.detailView.dashboard` on the httpbin: a section with a `mfp-data-fetch-list-card` and a `mfp-data-fetch-table-card`, configured as in `@openmfp/ngx` `docs/mfp-cards.md`. No real content configuration uses these cards yet. The cards need an absolute request URL and cross-origin requests are aborted, so both fetch `{{portalOrigin}}/card-data/httpbin-endpoints`. `respondToCardData(name, mockFile)` serves `GET /card-data/<name>` with `card-data/<name>.json` and records the request as `cardData` with `cardDataName`; a name without a mock is an unhandled request.
 - GraphQL responses omit `__typename`; the real type names are unknown and Apollo does not need them here. Include every field the query selects (Apollo logs `Missing field` otherwise, e.g. `metadata.deletionTimestamp`).
 
 ### Gateway routing
@@ -308,6 +310,12 @@ Nav item test ids follow Luigi `NavigationHelpers.prepareForTests`: `pathSegment
 Why the test waits for the account dashboard: Luigi renders `compound` nodes (both dashboards) asynchronously (`renderWebComponentCompound` → `createCompoundContainerAsync`) and appends the result even after navigating away. Clicking the next nav item before the dashboard is rendered leaves both views in `.wcContainer` (seen in 6 of 20 runs before the wait was added).
 
 Mutation checks: without the namespace restore (`preserveQueryParams` off and no `restoreNamespaceSearchParam` call in `NodeChangeHookConfigServiceImpl`) both tests fail on the dashboard URL (`.../httpbin-beta/dashboard` without `?namespace=team-b`): the parameter is already lost when the httpbin is opened, before any sibling node. Restoring the namespace on every node, also outside the resource, fails only the breadcrumb test (`namespace=team-b` on `/home/accounts` and `/home/overview`).
+
+### Httpbin dashboard cards (`httpbin-dashboard-cards.spec.ts`)
+
+Opens `/home/accounts/account-gamma/orchestrate_platform-mesh_io_httpbins/httpbin-beta/dashboard?namespace=team-b` directly with the data-fetch card config and requires a list item of the list card for the `path` of both rows of `card-data/httpbin-endpoints.json`, and a row of the table card with that `path` and its `method`. Each card fetches the data exactly once; the count is part of the test title on purpose. Card content is in shadow DOM, so the assertions use `getByRole` and `getByText` (which pierce it), not `toContainText`.
+
+Mutation checks: without `DataFetchList` and `DataFetchTable` in `Dashboard.registerAngularComponents` of the detail view, the dashboard logs `[DashboardCard] Angular component "mfp-data-fetch-list-card" is not registered`, renders no card and the test fails on the list card. Without only `DataFetchTable` it fails on the table card.
 
 ### Httpbin read failures (`httpbin-navigation.spec.ts`, `when reading the httpbin fails`)
 

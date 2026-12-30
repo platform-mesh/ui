@@ -337,6 +337,8 @@ The other keys of `config` are passed to the dashboard as they are.
 - `shownByDefault`: the card is shown until the user removes it.
 - `addable`: the card is offered in the Edit Cards dialog. A card with `shownByDefault: true` and `addable: false` is always shown and cannot be removed.
 
+A card with `"type": "angular"` names a component that `generic-detail-view` registers: `mfp-data-fetch-list-card` (`DataFetchList`) or `mfp-data-fetch-table-card` (`DataFetchTable`) of `@openmfp/ngx`. Their inputs go in `componentInputs` and are described in the [card documentation of `@openmfp/ngx`](https://github.com/openmfp/webcomponents/blob/main/docs/mfp-cards.md); the request URL must be absolute. The components of the demo cards, such as `mfp-whats-new`, are registered as well but belong to the demo mode; do not use them in a configuration.
+
 `generic-detail-view` takes the catalog from `detailView.dashboard.cardCatalog` and the sections from `detailView.dashboard.sections`. Each of the two that is not set falls back to the demo cards or demo sections when the `neoNephosDemo` feature toggle is on, and to an empty list otherwise. An empty list counts as set.
 
 When the user saves in edit mode, the layout is stored in the browser per workspace, resource and user. It holds only card ids, positions and the cards and sections the user removed, so it is combined with the current catalog every time the view opens:
@@ -396,14 +398,23 @@ The `generic-detail-view` node below has a section with one card and two header 
                     "sections": [{ "id": "overview", "title": "Overview" }],
                     "cardCatalog": [
                       {
-                        "id": "news",
-                        "label": "What's new",
+                        "id": "events",
+                        "label": "Events",
                         "sectionId": "overview",
                         "w": 6,
                         "type": "angular",
-                        "component": "mfp-whats-new",
+                        "component": "mfp-data-fetch-list-card",
                         "shownByDefault": true,
-                        "addable": true
+                        "addable": true,
+                        "componentInputs": {
+                          "data": {
+                            "request": {
+                              "url": "https://events.example.com/clusters/events"
+                            },
+                            "path": "$.events"
+                          },
+                          "fieldDefinition": { "property": "message" }
+                        }
                       }
                     ],
                     "customActions": [

@@ -45,6 +45,8 @@ import {
   Dashboard,
   DashboardConfig,
   DashboardLayout,
+  DataFetchList,
+  DataFetchTable,
   DeleteConfirmationDialog,
   DeleteResourceConfirmationConfig,
   EN_DEFAULTS,
@@ -81,6 +83,8 @@ import { UI5CustomEvent } from '@ui5/webcomponents-base';
 import _Select from '@ui5/webcomponents/dist/Select.js';
 import { Subject, Subscription, firstValueFrom } from 'rxjs';
 import { take, takeUntil } from 'rxjs/operators';
+
+Dashboard.registerAngularComponents([DataFetchList, DataFetchTable]);
 
 type ResourceReadState = 'loading' | 'ready' | 'error';
 

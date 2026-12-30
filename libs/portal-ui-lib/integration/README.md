@@ -294,6 +294,14 @@ Every test can be run on its own in debug mode. The `-g` pattern is the test's i
   pnpm exec playwright test --config integration/playwright.config.ts integration/tests/platform-mesh/account-navigation.spec.ts -g 'when the session has expired reloads the page with the login button when listing the accounts fails' --debug
   ```
 
+### httpbin-dashboard-cards.spec.ts
+
+- data-fetch cards configured on the httpbin dashboard › shows the fetched rows in the list card and the table card and fetches the data once per card
+
+  ```bash
+  pnpm exec playwright test --config integration/playwright.config.ts integration/tests/platform-mesh/httpbin-dashboard-cards.spec.ts -g 'data-fetch cards configured on the httpbin dashboard shows the fetched rows in the list card and the table card and fetches the data once per card' --debug
+  ```
+
 ### httpbin-navigation.spec.ts
 
 - httpbin navigation within an account › keeps the namespace of the opened httpbin in the URL of every httpbin node

@@ -11,7 +11,7 @@ import {
 import type { Page, Route } from '@playwright/test';
 
 export type BackendEndpoint =
-  GatewayOperation | 'accountEntityConfig' | 'searchResources';
+  GatewayOperation | 'accountEntityConfig' | 'searchResources' | 'cardData';
 
 export interface SearchRequest {
   q: string;
@@ -45,11 +45,13 @@ export interface BackendRequest {
   namespace?: string;
   searchTerm?: string;
   search?: SearchRequest;
+  cardDataName?: string;
 }
 
 const accountEntityConfigPath = '/rest/config/core_platform-mesh_io_account';
 const accountEntityConfigAccountParam = 'core_platform-mesh_io_account';
 const searchApiPath = '/api/search';
+const cardDataPath = '/card-data/';
 
 export class PortalBackendMock {
   readonly requests: BackendRequest[] = [];
@@ -69,6 +71,7 @@ export class PortalBackendMock {
   };
   private readonly gatewayOverrides = new Map<string, string>();
   private readonly accountEntityConfigOverrides = new Map<string, string>();
+  private readonly cardDataResponses = new Map<string, string>();
   private searchResponse: string = searchMocks.resultsWithTwoWidgets;
   private searchResourcesResponse: string = searchMocks.indexedResources;
   private readonly page: Page;
@@ -144,6 +147,10 @@ export class PortalBackendMock {
     this.accountEntityConfigOverrides.set(accountName, mockFile);
   }
 
+  respondToCardData(name: string, mockFile: string): void {
+    this.cardDataResponses.set(name, mockFile);
+  }
+
   requestsTo(
     endpoint: BackendEndpoint,
     accountName?: string,
@@ -197,6 +204,10 @@ export class PortalBackendMock {
 
     if (request.method() === 'GET' && url.pathname === searchApiPath) {
       return this.handleResourceSearch(route, url);
+    }
+
+    if (request.method() === 'GET' && url.pathname.startsWith(cardDataPath)) {
+      return this.handleCardDataRequest(route, url);
     }
 
     if (request.method() === 'POST' && isGatewayPath(url.pathname)) {
@@ -290,6 +301,21 @@ export class PortalBackendMock {
             : '',
       },
     });
+  }
+
+  private async handleCardDataRequest(route: Route, url: URL): Promise<void> {
+    const cardDataName = url.pathname.slice(cardDataPath.length);
+    const mockFile = this.cardDataResponses.get(cardDataName);
+    if (!mockFile) {
+      return this.rejectUnhandled(route);
+    }
+
+    this.requests.push({
+      endpoint: 'cardData',
+      accountName: undefined,
+      cardDataName,
+    });
+    return this.fulfill(route, mockFile);
   }
 
   private async handleGatewayRequest(route: Route): Promise<void> {
