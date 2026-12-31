@@ -325,34 +325,30 @@
               <!-- Actions column -->
               @if (currentUser || currentUserIsOwner()) {
                 <ui5-table-cell horizontal-align="End">
-                  @if (this.ownersCount() > 1) {
-                    @if (!isCurrentUser(member) && currentUserIsOwner()) {
-                      <ui5-button
-                        design="Transparent"
-                        icon="sys-cancel"
-                        id="remove-member-button"
-                        tooltip="Remove member"
-                        [attr.data-testid]="
-                          'dxp-iam-member-list-user-' +
-                          member.user?.userId +
-                          '-remove-button'
-                        "
-                        (click)="openRemoveMemberDialog(member)"
-                      />
-                    }
-                    @if (isCurrentUser(member)) {
-                      <ui5-button
-                        design="Transparent"
-                        icon="visits"
-                        tooltip="Leave"
-                        [attr.data-testid]="
-                          'dxp-iam-member-list-leave-' +
-                          currentEntity +
-                          '-button'
-                        "
-                        (click)="openLeaveDialog()"
-                      />
-                    }
+                  @if (canRemove(member)) {
+                    <ui5-button
+                      design="Transparent"
+                      icon="sys-cancel"
+                      id="remove-member-button"
+                      tooltip="Remove member"
+                      [attr.data-testid]="
+                        'dxp-iam-member-list-user-' +
+                        member.user?.userId +
+                        '-remove-button'
+                      "
+                      (click)="openRemoveMemberDialog(member)"
+                    />
+                  }
+                  @if (canLeave(member)) {
+                    <ui5-button
+                      design="Transparent"
+                      icon="visits"
+                      tooltip="Leave"
+                      [attr.data-testid]="
+                        'dxp-iam-member-list-leave-' + currentEntity + '-button'
+                      "
+                      (click)="openLeaveDialog()"
+                    />
                   }
                 </ui5-table-cell>
               }

@@ -227,6 +227,95 @@ describe('MembersPageComponent', () => {
     });
   });
 
+  describe('isLastOwner', () => {
+    const owner = { user: mockUser, roles: [mockRoles[0]] } as Member;
+    const nonOwner = { user: mockUser, roles: [mockRoles[1]] } as Member;
+
+    it('is true for an owner when there is a single owner', () => {
+      component.ownersCount.set(1);
+      expect(component.isLastOwner(owner)).toBe(true);
+    });
+
+    it('is false for an owner when there are several owners', () => {
+      component.ownersCount.set(2);
+      expect(component.isLastOwner(owner)).toBe(false);
+    });
+
+    it('is false for a member without the owner role, even without owners', () => {
+      component.ownersCount.set(0);
+      expect(component.isLastOwner(nonOwner)).toBe(false);
+    });
+  });
+
+  describe('canLeave', () => {
+    const directOwner = { user: mockUser, roles: [mockRoles[0]] } as Member;
+    const directMember = { user: mockUser, roles: [mockRoles[1]] } as Member;
+
+    it('is true for a direct owner when there are other owners', () => {
+      component.ownersCount.set(2);
+      component.currentUserIsOwner.set(true);
+      expect(component.canLeave(directOwner)).toBe(true);
+    });
+
+    it('is false for the last direct owner', () => {
+      component.ownersCount.set(1);
+      component.currentUserIsOwner.set(true);
+      expect(component.canLeave(directOwner)).toBe(false);
+    });
+
+    it('is false for an owner only inherited from a parent', () => {
+      component.ownersCount.set(0);
+      component.currentUserIsOwner.set(true);
+      expect(component.canLeave(directMember)).toBe(false);
+    });
+
+    it('is false for another user row', () => {
+      const other = {
+        user: { userId: 'other' },
+        roles: [mockRoles[0]],
+      } as Member;
+      component.ownersCount.set(2);
+      component.currentUserIsOwner.set(true);
+      expect(component.canLeave(other)).toBe(false);
+    });
+  });
+
+  describe('canRemove', () => {
+    const otherOwner = {
+      user: { userId: 'other' },
+      roles: [mockRoles[0]],
+    } as Member;
+    const otherMember = {
+      user: { userId: 'other' },
+      roles: [mockRoles[1]],
+    } as Member;
+
+    it('is true when an owner removes another member', () => {
+      component.ownersCount.set(2);
+      component.currentUserIsOwner.set(true);
+      expect(component.canRemove(otherMember)).toBe(true);
+    });
+
+    it('is false for the last direct owner', () => {
+      component.ownersCount.set(1);
+      component.currentUserIsOwner.set(true);
+      expect(component.canRemove(otherOwner)).toBe(false);
+    });
+
+    it('is false when the current user is not an owner', () => {
+      component.ownersCount.set(2);
+      component.currentUserIsOwner.set(false);
+      expect(component.canRemove(otherMember)).toBe(false);
+    });
+
+    it('is false for the current user own row', () => {
+      const ownRow = { user: mockUser, roles: [mockRoles[1]] } as Member;
+      component.ownersCount.set(2);
+      component.currentUserIsOwner.set(true);
+      expect(component.canRemove(ownRow)).toBe(false);
+    });
+  });
+
   describe('openRemoveMemberDialog', () => {
     it('calls removeRole for each role and refreshes on confirm', () => {
       let thenCallback:
